@@ -1,0 +1,26 @@
+{
+  "title": {
+    "message": "Opentina",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Opentina",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  },
+  "item.label.文档": {
+    "message": "Documentation",
+    "description": "Navbar item with label 文档"
+  },
+  "item.label.相关支持": {
+    "message": "Support",
+    "description": "Navbar item with label 相关支持"
+  },
+  "item.label.项目列表": {
+    "message": "Projects",
+    "description": "Navbar item with label 项目列表"
+  }
+}
