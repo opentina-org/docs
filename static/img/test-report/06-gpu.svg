@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="266" viewBox="0 0 760 266">
+<rect width="100%" height="100%" rx="8" fill="#1e1e1e"/>
+<text x="16" y="30" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="12" fill="#9cdcfe">PowerVR GPU</text>
+<text x="16" y="50" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#ce9178">#&#160;ls&#160;/lib/firmware/powervr/</text>
+<text x="16" y="68" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">rogue_36.56.104.183_v1.fw</text>
+<text x="16" y="86" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#ce9178">#&#160;modprobe&#160;powervr</text>
+<text x="16" y="104" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#ce9178">#&#160;lsmod&#160;|&#160;grep&#160;powervr</text>
+<text x="16" y="122" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">powervr&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;180224&#160;&#160;-</text>
+<text x="16" y="140" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#ce9178">#&#160;dmesg&#160;|&#160;grep&#160;-i&#160;powervr</text>
+<text x="16" y="158" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#6a9955">[&#160;&#160;&#160;&#160;4.985755]&#160;powervr&#160;1800000.gpu:&#160;[drm]&#160;loaded&#160;firmware&#160;powervr/rogue_36.56.104.183_v1.fw</text>
+<text x="16" y="176" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#6a9955">[&#160;&#160;&#160;&#160;4.993905]&#160;powervr&#160;1800000.gpu:&#160;[drm]&#160;FW&#160;version&#160;v1.0&#160;(build&#160;6852738&#160;OS)</text>
+<text x="16" y="194" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#6a9955">[&#160;&#160;&#160;&#160;5.003462]&#160;[drm]&#160;Initialized&#160;powervr&#160;1.0.0&#160;for&#160;1800000.gpu&#160;on&#160;minor&#160;0</text>
+<text x="16" y="212" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#ce9178">#&#160;ls&#160;/dev/dri</text>
+<text x="16" y="230" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">by-path&#160;&#160;&#160;&#160;&#160;card0&#160;&#160;&#160;&#160;&#160;&#160;&#160;renderD128</text>
+</svg>

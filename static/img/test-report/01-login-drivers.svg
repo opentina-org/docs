@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="536" viewBox="0 0 560 536">
+<rect width="100%" height="100%" rx="8" fill="#1e1e1e"/>
+<text x="16" y="30" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="12" fill="#9cdcfe">Buildroot 实测 · platform 绑定</text>
+<text x="16" y="50" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">Welcome&#160;to&#160;Buildroot</text>
+<text x="16" y="68" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">buildroot&#160;login:&#160;root</text>
+<text x="16" y="86" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#ce9178">#&#160;cat&#160;/proc/device-tree/model</text>
+<text x="16" y="104" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">Allwinner&#160;A733&#160;Demo&#160;AIOT</text>
+<text x="16" y="122" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#ce9178">#&#160;ls&#160;-l&#160;/sys/bus/platform/devices/*/driver&#160;|&#160;sed&#160;&quot;s|.*/devices/||&quot;</text>
+<text x="16" y="140" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">1800000.gpu/driver&#160;-&gt;&#160;.../drivers/powervr</text>
+<text x="16" y="158" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2000000.pinctrl/driver&#160;-&gt;&#160;.../drivers/sun60i-a733-pinctrl</text>
+<text x="16" y="176" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2002000.ccu/driver&#160;-&gt;&#160;.../drivers/sun60iw2-ccu</text>
+<text x="16" y="194" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2050000.watchdog/driver&#160;-&gt;&#160;.../drivers/sunxi-wdt</text>
+<text x="16" y="212" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2521000.gpadc/driver&#160;-&gt;&#160;.../drivers/sun20i-gpadc</text>
+<text x="16" y="230" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2522000.ths/driver&#160;-&gt;&#160;.../drivers/sun8i-thermal</text>
+<text x="16" y="248" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2524000.lradc/driver&#160;-&gt;&#160;.../drivers/sunxi-lradc</text>
+<text x="16" y="266" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2526000.irrx/driver&#160;-&gt;&#160;.../drivers/sunxi-rc-recv</text>
+<text x="16" y="284" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2527000.pwm/driver&#160;-&gt;&#160;.../drivers/sunxi-pwm</text>
+<text x="16" y="302" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2531000.dmic/driver&#160;-&gt;&#160;.../drivers/sun50i-dmic</text>
+<text x="16" y="320" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">2532000.i2s/driver&#160;-&gt;&#160;.../drivers/sun4i-i2s</text>
+<text x="16" y="338" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">4020000.sdmmc/driver&#160;-&gt;&#160;.../drivers/sunxi-mmc</text>
+<text x="16" y="356" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">4101000.usb/driver&#160;-&gt;&#160;.../drivers/sun60i-ehci</text>
+<text x="16" y="374" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">4101400.usb/driver&#160;-&gt;&#160;.../drivers/sun60i-ohci</text>
+<text x="16" y="392" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">4500000.gmac/driver&#160;-&gt;&#160;.../drivers/dwmac-sun55i</text>
+<text x="16" y="410" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">4520000.ufs/driver&#160;-&gt;&#160;.../drivers/sunxi-ufs-pltfm</text>
+<text x="16" y="428" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">3900000.iommu/driver&#160;-&gt;&#160;.../drivers/sunxi-iommu</text>
+<text x="16" y="446" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">7090000.rtc/driver&#160;-&gt;&#160;.../drivers/sun60i-rtc</text>
+<text x="16" y="464" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">axp318w-pek/driver&#160;-&gt;&#160;.../drivers/axp20x-pek</text>
+<text x="16" y="482" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">soc:codec@2530000/driver&#160;-&gt;&#160;.../drivers/sun60i-a733-codec</text>
+<text x="16" y="500" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">soc:a55_rproc@0/driver&#160;-&gt;&#160;.../drivers/sunxi-rproc</text>
+</svg>

@@ -2,8 +2,27 @@
 sidebar_position: 1
 ---
 
-# Documentation
+# Overview
 
-Add your long-form docs here: architecture, install, configuration, APIs, and so on.
+**OpenTina** is an open-source software project for **Allwinner A733** hardware: board support, a near-mainline Linux kernel, and several root filesystems (embedded, desktop, and router) on a **shared boot chain**.
 
-Place Markdown or MDX under `docs/documentation/` and keep order in `sidebars.ts`.
+The goal is repeatable, production-grade images for A733 boards without a separate BSP per distro.
+
+## What it provides
+
+- **One boot chain**: BROM → boot0 → SPL FIT (BL31, optional BL32/OP-TEE, U-Boot) → Linux.
+- **Multiple rootfs suppliers**: Buildroot, Debian, Ubuntu, Yocto, OpenWrt. Kernel, device tree, and bootloader always come from OpenTina components, not from the distro kernel.
+- **Optional OP-TEE**: on by default; one switch covers BL32, the ATF dispatcher, the kernel driver, and userspace TAs.
+- **Unified orchestration**: [`build`](https://github.com/opentina-org/build) (`./build.sh`) downloads source trees from an XML manifest and generates images from board configs.
+
+## In this section
+
+| Page | Topics |
+| --- | --- |
+| [Architecture and boot](./architecture.md) | Boot flow, GPT layout, component graph |
+| [Getting started](./getting-started.md) | Download sources, init, build |
+| [Supported boards](./boards.md) | Boards and `config` variables |
+| [Repository features](./features.md) | A733 kernel drivers and key rootfs apps |
+| [Basic support detection report](./test-report.md) | Per-device build and driver checks on the DEMO board |
+
+Repositories vs. the manifest: [Projects](/docs/projects/list). Host packages, Docker, and OEM injection live in the [build README](https://github.com/opentina-org/build/blob/tina-dev/README.md).

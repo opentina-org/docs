@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="194" viewBox="0 0 656 194">
+<rect width="100%" height="100%" rx="8" fill="#1e1e1e"/>
+<text x="16" y="30" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="12" fill="#9cdcfe">GMAC eth0（默认 DOWN，需 ip link set eth0 up）</text>
+<text x="16" y="50" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#ce9178">#&#160;dmesg&#160;|&#160;grep&#160;dwmac-sun55i&#160;|&#160;head</text>
+<text x="16" y="68" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#6a9955">[&#160;&#160;&#160;&#160;1.181451]&#160;dwmac-sun55i&#160;4500000.gmac:&#160;User&#160;ID:&#160;0x20,&#160;Synopsys&#160;ID:&#160;0x53</text>
+<text x="16" y="86" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#6a9955">[&#160;&#160;&#160;&#160;1.188210]&#160;dwmac-sun55i&#160;4500000.gmac:&#160;&#160;&#160;&#160;&#160;&#160;&#160;DWMAC4/5</text>
+<text x="16" y="104" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#6a9955">[&#160;&#160;&#160;&#160;1.226759]&#160;dwmac-sun55i&#160;4500000.gmac:&#160;device&#160;MAC&#160;address&#160;4e:8c:30:b9:86:bc</text>
+<text x="16" y="122" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#ce9178">#&#160;ip&#160;link</text>
+<text x="16" y="140" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">3:&#160;eth0:&#160;&lt;BROADCAST,MULTICAST&gt;&#160;mtu&#160;1500&#160;qdisc&#160;noop&#160;qlen&#160;1000</text>
+<text x="16" y="158" xml:space="preserve" font-family="DejaVu Sans Mono, ui-monospace, monospace" font-size="13" fill="#d4d4d4">&#160;&#160;&#160;&#160;link/ether&#160;4e:8c:30:b9:86:bc&#160;brd&#160;ff:ff:ff:ff:ff:ff</text>
+</svg>

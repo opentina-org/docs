@@ -2,8 +2,27 @@
 sidebar_position: 1
 ---
 
-# 文档概览
+# 项目概览
 
-在此分区编写正式文档：架构、安装、配置、API 等。
+**OpenTina** 是面向 **Allwinner A733** 的开源系统软件社区与构建体系：维护板级支持、接近主线的 Linux 内核，以及可切换的多种 rootfs（嵌入式、桌面、路由器）。
 
-将 Markdown 或 MDX 文件放入 `docs/documentation/` 并在 `sidebars.ts` 的 `documentation` 区维护顺序即可。
+目标是在同一套 boot 链上，为 A733 硬件提供可重复构建的生产级镜像，而不是为每种发行版再维护一套独立 BSP。
+
+## 它提供什么
+
+- **统一 boot 链**：BROM → boot0 → SPL FIT（BL31，可选 BL32/OP-TEE，U-Boot）→ Linux。
+- **多 rootfs**：Buildroot、Debian、Ubuntu、Yocto、OpenWrt。内核、设备树、bootloader 始终来自本项目组件，不使用发行版自带内核。
+- **可选 OP-TEE**：默认开启；一条开关同时控制 BL32、ATF dispatcher、内核驱动和用户态 TA。
+- **统一构建**：[`build`](https://github.com/opentina-org/build) 仓库的 `./build.sh` 依据 XML manifest 下载源码，并按板级配置生成镜像。
+
+## 本分区
+
+| 文档 | 内容 |
+| --- | --- |
+| [架构与启动链](./architecture.md) | 启动链、GPT 分区、组件依赖 |
+| [快速开始](./getting-started.md) | 下载源码、init、编译 |
+| [支持的开发板](./boards.md) | 已支持的板型与 `config` 变量 |
+| [各仓库主要特性](./features.md) | Linux A733 驱动、各 rootfs 关键应用 |
+| [基础支持检测报告](./test-report.md) | DEMO 板按设备拆分的构建与驱动检测 |
+
+仓库与 manifest 对应关系见 [项目列表](/docs/projects/list)。构建细节（宿主机依赖、Docker、OEM、各 rootfs 配方）见 [build 仓库 README](https://github.com/opentina-org/build/blob/tina-dev/README.md)。

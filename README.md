@@ -1,6 +1,6 @@
 # Opentina 文档站
 
-本仓库是OpenTina 文档站点的源码。网站通过使用 [Docusaurus](https://docusaurus.io/) 来构建。
+本仓库是OpenTina 文档站点的源码。网站通过使用 [Docusaurus](https://docusaurus.io/) 来构建。项目说明（架构、仓库、板级、快速开始）在 `docs/`（中文）与 `i18n/en/`（英文）目录中。
 
 ## 环境准备（Linux / macOS）
 
@@ -23,6 +23,19 @@ npm run start
 ```
 
 浏览器会打开开发地址（一般为 `http://localhost:3000`）。修改文档或代码后多数情况会自动热更新。
+
+若报 `ENOSPC: System limit for number of file watchers reached`：本仓常和体积很大的 `sources/linux` 同工作区，Cursor 等进程会把内核 inotify 额度占满。改用轮询即可，无需改系统：
+
+```bash
+npm run start -- --poll 1000
+```
+
+要恢复文件监视热更新，需提高上限（需 sudo），例如：
+
+```bash
+echo fs.inotify.max_user_watches=524288 | sudo tee /etc/sysctl.d/99-inotify-watches.conf
+sudo sysctl --system
+```
 
 等价写法（同样会先使用本项目 `node_modules` 里已安装的 Docusaurus）：
 

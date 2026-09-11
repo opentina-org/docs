@@ -4,8 +4,42 @@ sidebar_position: 1
 
 # Projects
 
-| Project | Notes | Link |
-| --- | --- | --- |
-| Example | Replace with real entries | [GitHub](https://github.com/opentina/docs) |
+`./build.sh init` reads [opentina-manifest.xml](https://github.com/opentina-org/build/blob/tina-dev/scripts/opentina-manifest.xml) and downloads the repositories below into `build/sources/`. The default remote is `https://github.com/opentina-org/`.
 
-Maintain subprojects, mirrors, or ecosystem repos in this table.
+## Orchestration and docs
+
+| Repository | Checkout | Default branch | Role |
+| --- | --- | --- | --- |
+| [build](https://github.com/opentina-org/build) | (top-level; clone separately) | `tina-dev` | `build.sh`, board configs, recipes, CI |
+| [docs](https://github.com/opentina-org/docs) | `sources/docs` | `main` | This repository: project docs, **not** a build component |
+| [opentina](https://github.com/opentina-org/opentina) | — | `master` | Community landing page and issues; not in the manifest |
+
+## Firmware / BSP
+
+| Repository | Checkout | Default branch | Role |
+| --- | --- | --- | --- |
+| [trusted-firmware-a](https://github.com/opentina-org/trusted-firmware-a) | `sources/trusted-firmware-a` | `tina-dev` | TF-A (BL31), platform `sun60i_a733` |
+| [optee_os](https://github.com/opentina-org/optee_os) | `sources/optee_os` | `tina-dev` | OP-TEE OS, `PLATFORM=sunxi-sun60i_a733` |
+| [u-boot](https://github.com/opentina-org/u-boot) | `sources/u-boot` | `tina-dev` | SPL FIT, distroboot / extlinux |
+| [linux](https://github.com/opentina-org/linux) | `sources/linux` | `tina-dev` (shallow) | **Linux 6.18 LTS** and A733 DTS |
+| [awbin](https://github.com/opentina-org/awbin) | `sources/awbin` | `tina-dev` | Vendor boot0 binaries and pack scripts |
+
+## Rootfs suppliers
+
+The kernel and modules are still built by the `linux` component and installed into the image. These repositories provide userspace only.
+
+| Repository | Checkout | Branch | Build component | Typical use |
+| --- | --- | --- | --- | --- |
+| [buildroot](https://github.com/opentina-org/buildroot) | `sources/buildroot` | `master` | `br2` | Small, fast-booting default rootfs |
+| [debian](https://github.com/opentina-org/debian) | `sources/debian` | `main` | `debian` | Debian (default trixie) lite / desktop |
+| [ubuntu](https://github.com/opentina-org/ubuntu) | `sources/ubuntu` | `main` | `ubuntu` | Ubuntu (default 24.04) lite / desktop |
+| [meta-opentina](https://github.com/opentina-org/meta-opentina) | `sources/meta-opentina` | `main` | `yocto` | Yocto BSP; Poky / meta-oe are downloaded into `sources/yocto/` by `yocto-init.sh` |
+| [openwrt](https://github.com/openwrt/openwrt) | `sources/openwrt` | `openwrt-25.12` (shallow) | `openwrt` | Upstream OpenWrt; only `*-rootfs.tar.gz` is used |
+
+OpenWrt in the manifest uses the upstream URL (not an `opentina-org/openwrt` fork). Set `OPENTINA_OPENWRT_DIR` to an existing local tree to skip the download.
+
+## Overriding the remote
+
+`OPENTINA_REMOTE_FETCH` replaces every `<remote fetch>` in the manifest (HTTPS vs SSH base). Projects with an explicit `url=` (OpenWrt) are unchanged.
+
+Enabled A733 drivers and key rootfs packages: [Repository features](/docs/documentation/features).

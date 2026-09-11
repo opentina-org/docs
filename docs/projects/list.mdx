@@ -4,8 +4,42 @@ sidebar_position: 1
 
 # 项目列表
 
-| 项目 | 说明 | 链接 |
-| --- | --- | --- |
-| 示例仓库 | 替换为实际项目 | [GitHub](https://github.com/opentina/docs) |
+`./build.sh init` 读取 [opentina-manifest.xml](https://github.com/opentina-org/build/blob/tina-dev/scripts/opentina-manifest.xml)，将下列仓库下载至 `build/sources/`。默认 remote 为 `https://github.com/opentina-org/`。
 
-在表格中维护子项目、镜像站或生态仓库即可。
+## 编排与文档
+
+| 仓库 | 检出路径 | 默认分支 | 说明 |
+| --- | --- | --- | --- |
+| [build](https://github.com/opentina-org/build) | （顶层，需单独克隆） | `tina-dev` | `build.sh`、板级配置、配方、CI |
+| [docs](https://github.com/opentina-org/docs) | `sources/docs` | `main` | 本仓库：项目级文档，**不是**构建组件 |
+| [opentina](https://github.com/opentina-org/opentina) | — | `master` | 社区介绍与 Issue 入口，不在 manifest 中 |
+
+## 固件 / BSP
+
+| 仓库 | 检出路径 | 默认分支 | 说明 |
+| --- | --- | --- | --- |
+| [trusted-firmware-a](https://github.com/opentina-org/trusted-firmware-a) | `sources/trusted-firmware-a` | `tina-dev` | TF-A（BL31），平台 `sun60i_a733` |
+| [optee_os](https://github.com/opentina-org/optee_os) | `sources/optee_os` | `tina-dev` | OP-TEE OS，`PLATFORM=sunxi-sun60i_a733` |
+| [u-boot](https://github.com/opentina-org/u-boot) | `sources/u-boot` | `tina-dev` | SPL FIT、distroboot / extlinux |
+| [linux](https://github.com/opentina-org/linux) | `sources/linux` | `tina-dev`（浅克隆） | **Linux 6.18 LTS** 与 A733 DTS |
+| [awbin](https://github.com/opentina-org/awbin) | `sources/awbin` | `tina-dev` | boot0 等厂商二进制与打包脚本 |
+
+## Rootfs 供应商
+
+内核与模块仍由 `linux` 组件构建并叠加至镜像；这些仓库仅提供用户空间。
+
+| 仓库 | 检出路径 | 分支 | 构建组件 | 适用场景 |
+| --- | --- | --- | --- | --- |
+| [buildroot](https://github.com/opentina-org/buildroot) | `sources/buildroot` | `master` | `br2` | 精简、快速启动（默认 rootfs） |
+| [debian](https://github.com/opentina-org/debian) | `sources/debian` | `main` | `debian` | Debian（默认 trixie）lite / desktop |
+| [ubuntu](https://github.com/opentina-org/ubuntu) | `sources/ubuntu` | `main` | `ubuntu` | Ubuntu（默认 24.04）lite / desktop |
+| [meta-opentina](https://github.com/opentina-org/meta-opentina) | `sources/meta-opentina` | `main` | `yocto` | Yocto BSP；Poky / meta-oe 由 `yocto-init.sh` 下载到 `sources/yocto/` |
+| [openwrt](https://github.com/openwrt/openwrt) | `sources/openwrt` | `openwrt-25.12`（浅克隆） | `openwrt` | 上游 OpenWrt；仅使用 `*-rootfs.tar.gz` |
+
+OpenWrt 的 manifest 使用上游 URL（而非 `opentina-org/openwrt` fork）。可将 `OPENTINA_OPENWRT_DIR` 指向本地已有源码树以跳过下载。
+
+## 覆盖 remote
+
+设置 `OPENTINA_REMOTE_FETCH` 可一次性替换 manifest 里所有 `<remote fetch>`（例如改 HTTPS / SSH 基地址）。OpenWrt 这种带独立 `url=` 的项目不受该变量影响。
+
+各仓已启用的 A733 驱动与 rootfs 关键软件见 [各仓库主要特性](/docs/documentation/features)。
