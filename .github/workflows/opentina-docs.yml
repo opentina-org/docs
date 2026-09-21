@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT
+# Copy to docs as .github/workflows/opentina-docs.yml
+# Docusaurus site only; not a firmware component (no build.sh / sdcard.img).
+name: OpenTina docs
+
+on:
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: docs-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
